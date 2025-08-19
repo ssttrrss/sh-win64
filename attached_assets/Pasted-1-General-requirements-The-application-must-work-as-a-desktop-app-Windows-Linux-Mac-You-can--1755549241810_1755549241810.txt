@@ -1,0 +1,102 @@
+1. General requirements
+
+The application must work as a desktop app (Windows, Linux, Mac).
+
+You can use any suitable language or framework (Python with PyQt5/Flet/Tkinter, Electron + JS, or C# WPF).
+
+The application must have a modern, attractive GUI with a dashboard view, navigation sidebar, icons, and real-time charts.
+
+The app must run a background service/daemon that continuously monitors the network even if the GUI window is minimized.
+
+2. Core functionalities
+A. Network Monitoring & Security
+
+Continuously scan the local network (using scapy, nmap, or equivalent libraries).
+
+Display a live table of all connected devices (IP address, MAC address, hostname, vendor).
+
+Detect and prevent common attacks:
+
+ARP spoofing (detect fake ARP replies).
+
+DoS attacks (detect abnormal traffic spikes).
+
+Port scanning attempts.
+
+Show an alert popup + log entry whenever an attack is detected.
+
+Provide an option to block the attacker device automatically (via firewall commands or router control).
+
+B. Router Control & Management
+
+Connect to router admin page using IP, username, and password (via HTTP requests or Selenium automation).
+
+Provide full router settings control from inside the app:
+
+Change Wi-Fi SSID (network name).
+
+Change Wi-Fi password.
+
+Set a limit for number of connected devices.
+
+Adjust bandwidth limits (QoS).
+
+Adjust signal strength.
+
+Block adult websites by setting DNS filtering rules.
+
+Block devices by MAC/IP address.
+
+Router credentials should be securely stored (encrypted).
+
+C. Dashboard GUI
+
+Main dashboard must include:
+
+Real-time graph of network traffic (upload/download speed).
+
+Table of connected devices with status (allowed, blocked, suspicious).
+
+Attack alerts panel showing recent security incidents.
+
+Quick actions panel: buttons to change Wi-Fi name/password, block device, enable parental control.
+
+GUI should have:
+
+A sidebar navigation menu (Dashboard, Devices, Security, Router Settings, Logs, About).
+
+Dark/Light mode toggle.
+
+Notifications system (popup + sound when attack detected).
+
+Design should look modern and professional, similar to security/antivirus dashboards.
+
+3. Background service
+
+The monitoring service must continue running in background.
+
+The service must automatically log network events (devices connected/disconnected, attacks detected).
+
+Logs should be stored locally in a file (CSV/JSON) and displayed in the GUI.
+
+4. Packaging & Delivery
+
+Package the app as an executable installer:
+
+.exe for Windows.
+
+.AppImage or .deb for Linux.
+
+.dmg for Mac.
+
+Ensure that the app can run without requiring the user to manually install dependencies.
+
+5. Extra (if possible)
+
+Add system tray icon to show status (green = safe, red = under attack).
+
+Add user authentication when opening the app (PIN or password).
+
+Add multi-language support (English + Arabic).
+
+The final app must be fully functional, visually attractive, and ready for demonstration to a jury panel
